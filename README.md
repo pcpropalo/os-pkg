@@ -35,6 +35,7 @@ One Python file, no install — the same script works from the command line.
 
 #### Run
 ```shell
+cd /tmp
 curl -O https://raw.githubusercontent.com/pcpropalo/os-pkg/main/os-pkg.py
 chmod +x os-pkg.py
 ./os-pkg.py
