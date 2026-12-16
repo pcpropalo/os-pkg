@@ -1,34 +1,25 @@
-## os-pkg
+## os-pkg.py — frontend for pacman
 
-os-pkg is a GTK and CLI frontend for pacman: search, install, remove and
-update with real pacman output streaming in an embedded terminal you can
-read, respond to, and cancel. Beyond the basics, it rolls back selected
-changes from `pacman.log` using the packages still in the cache, and runs
-a diagnostics page that checks mirrors, keyrings, broken cache archives
-and `.pacnew` files and offers one-click fixes for the problems it finds.
-One Python file, no install — the same script works from the command line.
+Another controversial frontend for the indisputable pacman and its
+AUR wrappers (pikaur/yay/paru). With a minimum of third-party dependencies
+and a built-in terminal emulator adapted to the needs of package management.
+The package list, detailed information, search, dependencies, dependency
+navigation, package selection and operations on them are clearly displayed
+in a regular graphical window. Confirmation of most operations, their progress
+and results — in the built-in console. The following options are optionally
+available right from the interface: unlocking pacman; clearing the package cache;
+finding and removing orphaned packages; rebuilding AUR packages; operation history
+and rollback; downgrading packages to an arbitrary version; finding which package
+a file belongs to; package sizes in the system; a list of package manager
+configuration files with quick access for viewing and editing; and a brief
+reference on pacman flags and keys. The “Troubleshooting” option separately
+checks the availability of repository mirrors and the validity of their keyring,
+with the option to update them; it reminds you to manually compare package
+configuration files “.pacnew/.pacsave” before replacing or merging them,
+and provides quick opening of “.pacnew/.pacsave” pairs in an editor for
+viewing and editing. On startup, wait for the package databases to auto-refresh.
 
 > Status **Alpha** (v26.12). Interfaces and CLI flags may change.
-
-#### Features
-
-- Search, install, remove and update: browse installed packages,
-  repositories, updates and selected packages (wildcards `*`/`?` search
-  name, description and source); select multiple packages and apply the
-  changes; full system update through pacman or your AUR helper.
-- A real terminal for every operation: full output, yes/no prompts and
-  choices, scroll and cancel.
-- AUR support: auto-detects pikaur, yay or paru (the first one found; can
-  be overridden with `OS_PKG_HELPER`), with AUR search, an update check
-  and a rebuild page.
-- Rollback from pacman.log: reverse selected changes by restoring the
-  versions still cached in `/var/cache/pacman/pkg`.
-- Diagnostics with one-click fixes where possible: mirror reachability,
-  keyring state, signature and conflict errors in the log, broken cache
-  archives and `.pacnew` files — including full keyring recovery in
-  ArchWiki order: init → keyring packages → populate → refresh-keys.
-- Also a CLI: `update`, `maintain` (orphans/unlock/cache/keyring/pacnew),
-  `rollback [--yes]`, `selfcheck`, or install a local `.pkg.tar.zst`.
 
 #### Demo
 ![screenshot](demo/os-pkg.png)
